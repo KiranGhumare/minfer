@@ -2,6 +2,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
 import torch.nn as nn
 import time
+from sampler import sample
 
 model_name = "Qwen/Qwen2.5-0.5B-Instruct"
 load_start_time = time.perf_counter()
@@ -62,7 +63,7 @@ for step in range(max_new_tokens):
     past = out.past_key_values
 
     # Greedy pick from the LAST position's scores
-    next_token = torch.argmax(out.logits[0, -1])
+    next_token = sample(out.logits[0, -1], temperature=0.7, top_k=20, top_p=0.8)
 
     torch.mps.synchronize()              # wait for the GPU before stopping the clock
     step_times.append(time.perf_counter() - start)
