@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minfer"
+version = "0.1.0"
+description = "A mini LLM inference platform: paged KV cache, continuous batching, OpenAI-compatible API."
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.56",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "matplotlib"]
+
+[tool.setuptools.packages.find]
+include = ["minfer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

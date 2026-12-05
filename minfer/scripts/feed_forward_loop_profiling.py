@@ -2,7 +2,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
 import torch.nn as nn
 import time
-from sampler import sample
+from minfer.scripts.sampler import sample
 
 model_name = "Qwen/Qwen2.5-0.5B-Instruct"
 load_start_time = time.perf_counter()
